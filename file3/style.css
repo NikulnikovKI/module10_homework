@@ -1,0 +1,138 @@
+body {
+    font-family: sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f4f4f4;
+    margin: 0;
+}
+
+.chat-container {
+    width: 400px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #fff;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-log {
+    flex-grow: 1;
+    height: 400px;
+    padding: 15px;
+    overflow-y: auto;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.chat-message {
+    padding: 8px 12px;
+    border-radius: 5px;
+    max-width: 75%;
+    word-wrap: break-word;
+}
+
+.chat-message.sent {
+    background-color: #007bff;
+    color: white;
+    align-self: flex-end;
+    text-align: right;
+}
+
+.chat-message.received {
+    background-color: #e9ecef;
+    color: #212529;
+    align-self: flex-start;
+    text-align: left;
+}
+
+.chat-message a {
+    color: white;
+    text-decoration: underline;
+}
+
+.chat-message.received a {
+    color: #007bff;
+}
+
+.chat-controls {
+    display: flex;
+    padding: 15px;
+    background-color: #f8f9fa;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.chat-input {
+    flex-grow: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.chat-button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s, opacity 0.3s;
+    white-space: nowrap;
+    flex-basis: calc(50% - 10px);
+    box-sizing: border-box;
+}
+
+.send-button {
+    background-color: #28a745;
+    color: white;
+}
+
+.send-button:hover {
+    background-color: #218838;
+}
+
+.geolocation-button {
+    background-color: #007bff;
+    color: white;
+}
+
+.geolocation-button:hover {
+    background-color: #0056b3;
+}
+
+
+@media (max-width: 480px) {
+    .chat-container {
+        width: 95%;
+        height: 90vh;
+    }
+    .chat-log {
+        height: calc(90vh - 100px);
+    }
+    .chat-controls {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .chat-button {
+        flex-basis: calc(50% - 10px);
+    }
+
+    @media (max-width: 360px) {
+        .chat-button {
+            flex-basis: 100%;
+            width: 100%;
+        }
+        .chat-controls {
+            flex-direction: column;
+            gap: 8px;
+        }
+    }
+}
